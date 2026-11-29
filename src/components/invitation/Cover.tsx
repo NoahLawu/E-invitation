@@ -46,7 +46,7 @@ export function Cover({
         </span>
         {groomName}
       </h1>
-      <p className="mt-10 max-w-xs text-sm leading-relaxed text-white">
+      <p className="mt-10 max-w-xs rounded-2xl bg-black/45 px-4 py-2.5 text-sm font-medium leading-relaxed text-white shadow-sm">
         Dear {guestName},
         <br />
         {line}
