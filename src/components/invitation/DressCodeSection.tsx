@@ -75,7 +75,7 @@ function ColorRow({
         >
           <span
             className={`h-12 w-12 rounded-full${
-              /sage|olive/i.test(color.name) ? "" : " border border-line"
+              /sage|olive|dusty blue|blush pink|taupe/i.test(color.name) ? "" : " border border-line"
             }`}
             style={{ backgroundColor: color.hex }}
             aria-hidden
