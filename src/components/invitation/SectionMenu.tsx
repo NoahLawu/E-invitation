@@ -71,9 +71,9 @@ export function SectionMenu({
 function MenuMark() {
   return (
     <span className="flex w-5 flex-col gap-1.5" aria-hidden>
-      <span className="h-px w-full bg-white" />
-      <span className="h-px w-full bg-white" />
-      <span className="h-px w-4 bg-white" />
+      <span className="h-[2px] w-full rounded-full bg-white" />
+      <span className="h-[2px] w-full rounded-full bg-white" />
+      <span className="h-[2px] w-full rounded-full bg-white" />
     </span>
   );
 }
