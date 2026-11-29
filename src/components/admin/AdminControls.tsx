@@ -1,22 +1,31 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { setInviteSent } from "@/app/admin/actions";
 
 export function CopyText({
   value,
   label = "Copy",
+  markGuestId,
 }: {
   value: string;
   label?: string;
+  markGuestId?: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const router = useRouter();
 
   async function copyValue() {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
+      if (markGuestId) {
+        await setInviteSent(markGuestId, true);
+        router.refresh();
+      }
     } catch {
       setCopied(false);
     }

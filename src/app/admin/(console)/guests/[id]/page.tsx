@@ -177,6 +177,7 @@ export default async function GuestDetailPage({
                   settings.whatsappTemplates,
                 )}
                 label="Copy link"
+                markGuestId={guest.id}
               />
               <WhatsAppSend
                 guest={guest}
