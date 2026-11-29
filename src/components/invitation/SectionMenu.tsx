@@ -11,6 +11,7 @@ export function SectionMenu({
   items,
   current,
   open,
+  visible = true,
   onOpen,
   onClose,
   onSelect,
@@ -18,10 +19,14 @@ export function SectionMenu({
   items: SectionMenuItem[];
   current: number;
   open: boolean;
+  visible?: boolean;
   onOpen: () => void;
   onClose: () => void;
   onSelect: (index: number) => void;
 }) {
+  if (!visible) {
+    return null;
+  }
   return (
     <>
       {open ? (

@@ -375,6 +375,7 @@ export function InvitationShell({
             items={menuItems}
             current={pageIndex}
             open={menuOpen}
+            visible={soundtrackOn}
             onOpen={() => setMenuOpen(true)}
             onClose={() => setMenuOpen(false)}
             onSelect={openPage}
