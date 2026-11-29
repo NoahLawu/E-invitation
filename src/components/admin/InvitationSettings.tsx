@@ -792,9 +792,13 @@ function FaqForm({ settings }: { settings: SiteSettings }) {
 }
 
 function DressForm({ settings }: { settings: SiteSettings }) {
-  const [colors, setColors] = useState<DressColor[]>(
-    settings.dressCode.colors,
-  );
+  const [colors, setColors] = useState<DressColor[]>(() => {
+    const saved = settings.dressCode.colors;
+    if (saved.length >= 5) {
+      return saved;
+    }
+    return [...saved, { name: "Color", hex: "#c4b5a0" }];
+  });
 
   return (
     <form action={saveInvitationSettings} className="space-y-3">

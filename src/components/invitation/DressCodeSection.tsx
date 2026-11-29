@@ -21,24 +21,11 @@ export function DressCodeSection({
       </p>
       <h2 className="font-display mt-3 text-3xl text-white">{dressCode.label}</h2>
       <p className="mt-2 text-sm text-white">{dressCode.note}</p>
-      <div className="mt-8 flex justify-center gap-4">
-        {dressCode.colors.map((color) => (
-          <div
-            key={`${color.name}-${color.hex}`}
-            className="flex flex-col items-center gap-2"
-          >
-            <span
-              className={`h-12 w-12 rounded-full${
-                /sage|olive/i.test(color.name) ? "" : " border border-line"
-              }`}
-              style={{ backgroundColor: color.hex }}
-              aria-hidden
-            />
-            <span className="text-[10px] tracking-wide text-white uppercase">
-              {color.name}
-            </span>
-          </div>
-        ))}
+      <div className="mt-8 flex flex-col items-center gap-4">
+        <ColorRow colors={dressCode.colors.slice(0, 3)} />
+        {dressCode.colors.length > 3 ? (
+          <ColorRow colors={dressCode.colors.slice(3)} />
+        ) : null}
       </div>
     </>
   );
@@ -71,5 +58,33 @@ export function DressCodeSection({
       )}
       </div>
     </InvitationSection>
+  );
+}
+
+function ColorRow({
+  colors,
+}: {
+  colors: SiteSettings["dressCode"]["colors"];
+}) {
+  return (
+    <div className="flex justify-center gap-4">
+      {colors.map((color) => (
+        <div
+          key={`${color.name}-${color.hex}`}
+          className="flex w-16 flex-col items-center gap-2"
+        >
+          <span
+            className={`h-12 w-12 rounded-full${
+              /sage|olive/i.test(color.name) ? "" : " border border-line"
+            }`}
+            style={{ backgroundColor: color.hex }}
+            aria-hidden
+          />
+          <span className="text-center text-[10px] leading-tight tracking-wide text-white uppercase">
+            {color.name}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }

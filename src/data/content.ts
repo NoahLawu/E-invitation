@@ -97,6 +97,7 @@ export const dressCode = {
     { name: "Champagne", hex: "#d4b896" },
     { name: "Sage", hex: "#8a9a7b" },
     { name: "Espresso", hex: "#3f3a34" },
+    { name: "Color", hex: "#c4b5a0" },
   ],
 } as const;
 
