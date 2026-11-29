@@ -770,7 +770,8 @@ export function copyInviteValue(
     type !== "parents_friend" &&
     type !== "friend" &&
     type !== "intan_friend" &&
-    type !== "noah_friend"
+    type !== "noah_friend" &&
+    type !== "family"
   ) {
     return inviteUrl;
   }
