@@ -266,11 +266,34 @@ export async function importGuestsCsv(formData: FormData) {
     })
     .filter((row) => row.name);
 
-  if (rows.length > 0) {
-    const codes = await allocateDoorCodes(rows.length);
+  const { data: existing, error: existingError } = await createServiceClient()
+    .from("guests")
+    .select("name")
+    .limit(10000);
+  if (existingError) {
+    redirect("/admin/guests?import=error");
+  }
+
+  const taken = new Set(
+    (existing ?? []).map((guest) => guestNameKey(String(guest.name ?? ""))),
+  );
+  const fresh = rows.filter((row) => {
+    const key = guestNameKey(row.name);
+    if (!key || taken.has(key)) {
+      return false;
+    }
+    taken.add(key);
+    return true;
+  });
+  const skipped = rows.length - fresh.length;
+
+  if (fresh.length > 0) {
+    const codes = await allocateDoorCodes(fresh.length);
     const { error } = await createServiceClient()
       .from("guests")
-      .insert(rows.map((row, index) => ({ ...row, door_code: codes[index] })));
+      .insert(
+        fresh.map((row, index) => ({ ...row, door_code: codes[index] })),
+      );
     if (error) {
       redirect("/admin/guests?import=error");
     }
@@ -278,7 +301,11 @@ export async function importGuestsCsv(formData: FormData) {
 
   revalidatePath("/admin");
   revalidatePath("/admin/guests");
-  redirect(`/admin/guests?imported=${rows.length}`);
+  redirect(`/admin/guests?imported=${fresh.length}&skipped=${skipped}`);
+}
+
+function guestNameKey(name: string) {
+  return name.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
 function guestTypeFromImport(raw: string) {

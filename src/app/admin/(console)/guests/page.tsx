@@ -29,6 +29,7 @@ type GuestsPageProps = {
     event?: string;
     door?: string;
     imported?: string;
+    skipped?: string;
     import?: string;
     error?: string;
     detail?: string;
@@ -89,6 +90,14 @@ export default async function GuestsPage({ searchParams }: GuestsPageProps) {
         {allGuests.filter((g) => g.checked_in_at).length} arrived
         {guests.length !== allGuests.length ? ` · ${guests.length} shown` : ""}
       </p>
+      {params.imported ? (
+        <p className="mb-4 text-sm text-zinc-700">
+          Added {params.imported}.
+          {params.skipped && params.skipped !== "0"
+            ? ` Skipped ${params.skipped} because that full name is already on the list.`
+            : ""}
+        </p>
+      ) : null}
 
       <form className="mb-4 flex flex-wrap gap-2" action="/admin/guests">
         <input
@@ -342,7 +351,8 @@ export default async function GuestsPage({ searchParams }: GuestsPageProps) {
           <h2 className="font-medium">CSV import</h2>
           <p className="mt-2 text-sm text-zinc-500">
             Columns: name, invite_name, type_guest, invited_to, invited_count,
-            phone. type_guest is intan_friend, noah_friend, or family. Event can be both, ceremony,
+            phone. type_guest is intan_friend, noah_friend, or family. A full
+            name that is already on the list is skipped. Event can be both, ceremony,
             or reception.
           </p>
           <input
