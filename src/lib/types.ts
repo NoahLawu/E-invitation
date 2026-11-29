@@ -1,8 +1,8 @@
 export const GUEST_TYPES = [
   "intan_friend",
   "noah_friend",
+  "parents_friend",
   "family",
-  "friend",
   "regular",
   "vip",
   "vendor",

@@ -33,7 +33,14 @@ export default async function AdminDashboardPage() {
           <Stat
             key={type}
             label={settings.guestTypes[type].label}
-            value={guests.filter((guest) => guest.guest_type === type).length}
+            value={
+              guests.filter(
+                (guest) =>
+                  guest.guest_type === type ||
+                  (type === "parents_friend" &&
+                    (guest.guest_type as string) === "friend"),
+              ).length
+            }
           />
         ))}
       </div>

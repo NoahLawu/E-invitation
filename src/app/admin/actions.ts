@@ -319,8 +319,13 @@ function guestTypeFromImport(raw: string) {
   if (value === "family" || value === "keluarga") {
     return "family";
   }
-  if (value === "friend" || value === "teman") {
-    return "friend";
+  if (
+    value === "parents_friend" ||
+    value === "parents" ||
+    value === "friend" ||
+    value === "teman"
+  ) {
+    return "parents_friend";
   }
   if (isGuestType(value)) {
     return value;

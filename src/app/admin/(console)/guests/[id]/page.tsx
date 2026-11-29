@@ -97,7 +97,11 @@ export default async function GuestDetailPage({
               Type
               <select
                 name="guest_type"
-                defaultValue={guest.guest_type}
+                defaultValue={
+                  (guest.guest_type as string) === "friend"
+                    ? "parents_friend"
+                    : guest.guest_type
+                }
                 className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2"
               >
                 <GuestTypeOptions />

@@ -549,8 +549,8 @@ function WhatsAppForm({ settings }: { settings: SiteSettings }) {
     <Group id="messages" title="WhatsApp">
       <ItemHeading>Share messages</ItemHeading>
       <p className="mb-3 text-sm text-zinc-600">
-        Intan’s friends, Noah’s friends, and family each get their own message
-        when you send the invite by WhatsApp. Placeholders:{" "}
+        Intan’s friends, Noah’s friends, parents’ friends, and family each get
+        their own message when you send the invite by WhatsApp. Placeholders:{" "}
         <code>{"{name}"}</code>{" "}
         <code>{"{url}"}</code> <code>{"{door_code}"}</code>{" "}
         <code>{"{event}"}</code>.
@@ -573,7 +573,8 @@ function WhatsAppForm({ settings }: { settings: SiteSettings }) {
       </form>
       <p className="mt-4 text-sm text-zinc-600">
         The guest list uses the message that matches type_guest: intan_friend,
-        noah_friend, or family. Sending marks that guest as invite-sent.
+        noah_friend, parents_friend, or family. Sending marks that guest as
+        invite-sent.
       </p>
     </Group>
   );
@@ -901,8 +902,8 @@ function GuestTypesForm({ settings }: { settings: SiteSettings }) {
     <Group id="guest-types" title="Guest types" status="mixed">
       <ItemHeading>Labels and badge colors</ItemHeading>
       <p className="mb-3 text-sm text-zinc-600">
-        Intan friend, Noah friend, and family choose which WhatsApp message is
-        sent. You can change each label and badge color.
+        Intan friend, Noah friend, parents friend, and family choose which
+        WhatsApp message is sent. You can change each label and badge color.
       </p>
       <form action={saveInvitationSettings} className="space-y-3">
         <input type="hidden" name="section" value="guestTypes" />

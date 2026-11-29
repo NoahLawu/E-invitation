@@ -26,9 +26,10 @@ export function useGuestTypes() {
 
 export function TypeBadge({ type }: { type: string }) {
   const types = useGuestTypes();
+  const key = type === "friend" ? "parents_friend" : type;
   const style =
-    type in types
-      ? types[type as GuestType]
+    key in types
+      ? types[key as GuestType]
       : defaultSiteSettings.guestTypes.regular;
 
   return (

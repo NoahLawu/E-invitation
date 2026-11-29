@@ -267,6 +267,11 @@ export const defaultSiteSettings: SiteSettings = {
       body: "Hi {name},\n\nYou are invited to our wedding:\n{url}\nDoor code: {door_code}",
     },
     {
+      id: "parents_friend",
+      name: "Parents friend",
+      body: "Hi {name},\n\nYou are invited to our wedding:\n{url}\nDoor code: {door_code}",
+    },
+    {
       id: "family",
       name: "Family",
       body: "Hi {name},\n\nYou are invited to celebrate with the family:\n{url}\nDoor code: {door_code}",
@@ -275,7 +280,7 @@ export const defaultSiteSettings: SiteSettings = {
   guestTypes: {
     intan_friend: { label: "Intan friend", bg: "#fce7f3", fg: "#9d174d" },
     noah_friend: { label: "Noah friend", bg: "#dbeafe", fg: "#1e3a8a" },
-    friend: { label: "Friend", bg: "#ecfccb", fg: "#3f6212" },
+    parents_friend: { label: "Parents friend", bg: "#ecfccb", fg: "#3f6212" },
     family: { label: "Family", bg: "#e7e5e4", fg: "#44403c" },
     regular: { label: "Regular", bg: "#f4f4f5", fg: "#3f3f46" },
     vip: { label: "VIP", bg: "#fef3c7", fg: "#78350f" },
@@ -405,6 +410,17 @@ export function mergeSiteSettings(raw: unknown): SiteSettings {
     guestTypes[type] = {
       ...defaultSiteSettings.guestTypes[type],
       ...(parsed.guestTypes?.[type] ?? {}),
+    };
+  }
+  const legacyFriend = (
+    parsed.guestTypes as { friend?: GuestTypeStyle } | undefined
+  )?.friend;
+  if (legacyFriend && !parsed.guestTypes?.parents_friend) {
+    const label = legacyFriend.label?.trim();
+    guestTypes.parents_friend = {
+      ...guestTypes.parents_friend,
+      ...legacyFriend,
+      label: !label || label.toLowerCase() === "friend" ? "Parents friend" : label,
     };
   }
 
@@ -735,7 +751,9 @@ export function whatsAppTemplateForGuest(
       ? "family"
       : guestType === "noah_friend"
         ? "noah_friend"
-        : "intan_friend";
+        : guestType === "parents_friend" || guestType === "friend"
+          ? "parents_friend"
+          : "intan_friend";
   return (
     shareMessageTemplates(templates).find((item) => item.id === id) ??
     shareMessageTemplates(templates)[0]

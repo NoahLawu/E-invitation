@@ -102,7 +102,10 @@ export async function listGuests(query?: {
     );
   }
   if (query?.guestType && query.guestType !== "all") {
-    request = request.eq("guest_type", query.guestType);
+    request =
+      query.guestType === "parents_friend"
+        ? request.in("guest_type", ["parents_friend", "friend"])
+        : request.eq("guest_type", query.guestType);
   }
   if (query?.invitedTo && query.invitedTo !== "all") {
     request = request.eq("invited_to", query.invitedTo);
