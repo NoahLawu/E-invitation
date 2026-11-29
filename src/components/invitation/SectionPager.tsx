@@ -2,9 +2,11 @@
 
 import {
   useEffect,
+  useImperativeHandle,
   useRef,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 
 const SWIPE_PX = 48;
@@ -29,6 +31,11 @@ type SectionPagerProps = {
   className?: string;
   onIndexChange?: (index: number) => void;
   children: ReactNode;
+  ref?: Ref<SectionPagerHandle>;
+};
+
+export type SectionPagerHandle = {
+  goTo: (index: number) => void;
 };
 
 export function SectionPager({
@@ -37,6 +44,7 @@ export function SectionPager({
   className,
   onIndexChange,
   children,
+  ref,
 }: SectionPagerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -99,6 +107,28 @@ export function SectionPager({
       writeY(track, y, true);
     });
   }
+
+  function goTo(index: number) {
+    const root = rootRef.current;
+    const track = trackRef.current;
+    if (!root || !track) {
+      return;
+    }
+    const max = Math.max(0, track.children.length - 1);
+    const next = Math.min(max, Math.max(0, index));
+    const previous = indexRef.current;
+    indexRef.current = next;
+    dragRef.current = 0;
+    draggingRef.current = false;
+    if (next !== previous) {
+      onIndexChangeRef.current?.(next);
+    }
+    requestAnimationFrame(() => {
+      writeY(track, -next * root.clientHeight, true);
+    });
+  }
+
+  useImperativeHandle(ref, () => ({ goTo }));
 
   useEffect(() => {
     paint(false);

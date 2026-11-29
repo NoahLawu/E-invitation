@@ -17,7 +17,8 @@ import { InviteVisualsProvider } from "@/components/invitation/InviteVisualsCont
 import { LiveStreamSection } from "@/components/invitation/LiveStreamSection";
 import { LocationSection } from "@/components/invitation/LocationSection";
 import { SharedSectionVideo } from "@/components/invitation/MediaBackdrop";
-import { SectionPager } from "@/components/invitation/SectionPager";
+import { SectionPager, type SectionPagerHandle } from "@/components/invitation/SectionPager";
+import { SectionMenu } from "@/components/invitation/SectionMenu";
 import { LoveStorySection } from "@/components/invitation/LoveStorySection";
 import {
   MusicToggle,
@@ -40,6 +41,7 @@ import {
   inviteThemeStyle,
   isSectionVisible,
   orderedInviteSections,
+  inviteSectionLabel,
   type InviteSectionId,
   type SiteSettings,
 } from "@/lib/site-settings";
@@ -71,10 +73,14 @@ export function InvitationShell({
 }: InvitationShellProps) {
   const [opened, setOpened] = useState(false);
   const [soundtrackOn, setSoundtrackOn] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [pageIndex, setPageIndex] = useState(0);
   const musicRef = useRef<MusicToggleHandle>(null);
   const soundtrackRef = useRef<HTMLVideoElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
+  const pagerRef = useRef<SectionPagerHandle>(null);
   const soundtrackStarted = useRef(false);
+  const pendingPage = useRef<number | null>(null);
   const visuals = inviteVisuals(settings);
 
   useEffect(() => {
@@ -152,6 +158,36 @@ export function InvitationShell({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!opened || pendingPage.current == null) {
+      return;
+    }
+    const index = pendingPage.current;
+    pendingPage.current = null;
+    pagerRef.current?.goTo(index);
+  }, [opened]);
+
+  const menuItems = [
+    { index: 0, label: "Cover" },
+    ...orderedInviteSections(settings)
+      .filter((id) => isSectionVisible(settings, id) && (id !== "qr" || inviteUrl))
+      .map((id, index) => ({
+        index: index + 1,
+        label: inviteSectionLabel(id),
+      })),
+  ];
+
+  function openPage(index: number) {
+    setMenuOpen(false);
+    if (!opened) {
+      pendingPage.current = index;
+      setOpened(true);
+      musicRef.current?.prime();
+      return;
+    }
+    pagerRef.current?.goTo(index);
+  }
   const couple = settings.couple;
   const copy = settings.copy;
 
@@ -293,9 +329,11 @@ export function InvitationShell({
       <InviteBusyProvider>
         <InviteVisualsProvider visuals={visuals}>
           <SectionPager
+            ref={pagerRef}
             enabled={opened}
             className="relative isolate mx-auto h-[var(--invite-h)] w-full max-w-[430px] bg-background shadow-[0_0_40px_color-mix(in_srgb,var(--foreground)_12%,transparent)]"
             onIndexChange={(index) => {
+              setPageIndex(index);
               if (index < 1 || soundtrackStarted.current) {
                 return;
               }
@@ -332,6 +370,15 @@ export function InvitationShell({
                 ))
               : null}
           </SectionPager>
+
+          <SectionMenu
+            items={menuItems}
+            current={pageIndex}
+            open={menuOpen}
+            onOpen={() => setMenuOpen(true)}
+            onClose={() => setMenuOpen(false)}
+            onSelect={openPage}
+          />
 
           {visuals.backgroundVideo ? (
             <MusicToggle
