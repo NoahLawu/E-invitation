@@ -18,6 +18,7 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { formatDoorCode } from "@/lib/door-code-format";
 import { getGuestById, getSiteSettings } from "@/lib/db";
 import { getInviteUrl } from "@/lib/invite-url";
+import { copyInviteValue } from "@/lib/site-settings";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { toWhatsAppPhone } from "@/lib/whatsapp";
 import {
@@ -169,7 +170,14 @@ export default async function GuestDetailPage({
                 value={guest.door_code ?? ""}
                 label="Copy code"
               />
-              <CopyText value={inviteUrl} label="Copy link" />
+              <CopyText
+                value={copyInviteValue(
+                  guest,
+                  inviteUrl,
+                  settings.whatsappTemplates,
+                )}
+                label="Copy link"
+              />
               <WhatsAppSend
                 guest={guest}
                 inviteUrl={inviteUrl}

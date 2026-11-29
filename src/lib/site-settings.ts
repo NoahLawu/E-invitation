@@ -760,6 +760,23 @@ export function whatsAppTemplateForGuest(
   );
 }
 
+export function copyInviteValue(
+  guest: Guest,
+  inviteUrl: string,
+  templates: WhatsAppTemplate[],
+) {
+  const type = guest.guest_type as string;
+  if (type !== "parents_friend" && type !== "friend") {
+    return inviteUrl;
+  }
+  const template = whatsAppTemplateForGuest(templates, type);
+  const message = fillWhatsAppTemplate(template?.body ?? "", guest, inviteUrl);
+  if (!message) {
+    return inviteUrl;
+  }
+  return message.includes(inviteUrl) ? message : `${message}\n${inviteUrl}`;
+}
+
 export function fillWhatsAppTemplate(
   body: string,
   guest: Guest,

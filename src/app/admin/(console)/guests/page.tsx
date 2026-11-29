@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { FormPageBusy } from "@/components/ui/PageBusy";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { getSiteSettings, listGuests } from "@/lib/db";
+import { copyInviteValue } from "@/lib/site-settings";
 import { getSiteOrigin } from "@/lib/invite-url";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import {
@@ -243,7 +244,14 @@ export default async function GuestsPage({ searchParams }: GuestsPageProps) {
                   </td>
                   <td className="px-3 py-2">
                     <div className="flex flex-wrap gap-2">
-                      <CopyText value={inviteUrl} label="Copy link" />
+                      <CopyText
+                        value={copyInviteValue(
+                          guest,
+                          inviteUrl,
+                          settings.whatsappTemplates,
+                        )}
+                        label="Copy link"
+                      />
                       <WhatsAppSend
                         guest={guest}
                         inviteUrl={inviteUrl}
