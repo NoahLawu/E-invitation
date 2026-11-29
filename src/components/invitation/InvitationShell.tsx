@@ -168,15 +168,15 @@ export function InvitationShell({
     pagerRef.current?.goTo(index);
   }, [opened]);
 
-  const menuItems = [
-    { index: 0, label: "Cover" },
-    ...orderedInviteSections(settings)
-      .filter((id) => isSectionVisible(settings, id) && (id !== "qr" || inviteUrl))
-      .map((id, index) => ({
-        index: index + 1,
-        label: inviteSectionLabel(id),
-      })),
-  ];
+  const menuItems = orderedInviteSections(settings)
+    .filter((id) => isSectionVisible(settings, id) && (id !== "qr" || inviteUrl))
+    .map((id, index) => ({
+      index: index + 1,
+      id,
+      label: inviteSectionLabel(id),
+    }))
+    .filter((item) => item.id !== "closing")
+    .map(({ index, label }) => ({ index, label }));
 
   function openPage(index: number) {
     setMenuOpen(false);
