@@ -766,7 +766,12 @@ export function copyInviteValue(
   templates: WhatsAppTemplate[],
 ) {
   const type = guest.guest_type as string;
-  if (type !== "parents_friend" && type !== "friend") {
+  if (
+    type !== "parents_friend" &&
+    type !== "friend" &&
+    type !== "intan_friend" &&
+    type !== "noah_friend"
+  ) {
     return inviteUrl;
   }
   const template = whatsAppTemplateForGuest(templates, type);
