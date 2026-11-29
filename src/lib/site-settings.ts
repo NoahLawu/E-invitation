@@ -788,8 +788,11 @@ export function fillWhatsAppTemplate(
       : guest.invited_to === "reception"
         ? "reception"
         : "ceremony and reception";
+  const inviteName = guestInviteName(guest);
   return body
-    .replaceAll("{name}", guestInviteName(guest))
+    .replaceAll("{invite_name}", inviteName)
+    .replaceAll("{invite-name}", inviteName)
+    .replaceAll("{name}", inviteName)
     .replaceAll("{url}", inviteUrl)
     .replaceAll(
       "{door_code}",

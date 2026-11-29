@@ -551,7 +551,7 @@ function WhatsAppForm({ settings }: { settings: SiteSettings }) {
       <p className="mb-3 text-sm text-zinc-600">
         Intan’s friends, Noah’s friends, parents’ friends, and family each get
         their own message when you send the invite by WhatsApp. Placeholders:{" "}
-        <code>{"{name}"}</code>{" "}
+        <code>{"{name}"}</code> <code>{"{invite_name}"}</code>{" "}
         <code>{"{url}"}</code> <code>{"{door_code}"}</code>{" "}
         <code>{"{event}"}</code>.
       </p>
