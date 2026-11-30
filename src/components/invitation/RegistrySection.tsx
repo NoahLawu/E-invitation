@@ -67,15 +67,15 @@ export function RegistrySection({
               className="absolute inset-0 bg-background"
               style={{ opacity: tint }}
             />
-            <div className="absolute inset-0 flex flex-col items-center px-4 pt-[52%] pb-8">
-              {titles}
-              <div className="mt-auto">{details}</div>
+            <div className="absolute inset-0 flex flex-col items-center px-4 pb-8">
+              <div className="mt-[14rem]">{titles}</div>
+              <div className="mt-16">{details}</div>
             </div>
           </div>
         ) : (
           <div className="flex flex-col items-center">
             {titles}
-            <div className="mt-2">{details}</div>
+            <div className="mt-16">{details}</div>
           </div>
         )}
       </div>
