@@ -19,7 +19,7 @@ export function RegistrySection({
   const photo = registry.image || visuals?.backdrops.registry.image || "";
   const href = /^https?:\/\//i.test(registry.url.trim()) ? registry.url.trim() : "";
   const buttonClass =
-    "mt-8 inline-flex min-h-12 items-center rounded-full bg-accent px-8 text-sm tracking-wide text-white";
+    "mt-5 inline-flex min-h-12 items-center rounded-full bg-accent px-8 text-sm tracking-wide text-white";
   const titles = (
     <div className="flex flex-col items-center">
       <p className="text-xs tracking-[0.3em] text-white uppercase">
@@ -67,9 +67,10 @@ export function RegistrySection({
               className="absolute inset-0 bg-background"
               style={{ opacity: tint }}
             />
-            <div className="absolute inset-0 flex flex-col items-center px-4 pb-8">
-              <div className="mt-[14rem]">{titles}</div>
-              <div className="mt-16">{details}</div>
+            <div className="absolute inset-0 flex flex-col items-center px-4 pt-[52%] pb-3">
+              {titles}
+              <div className="min-h-24 flex-1" />
+              {details}
             </div>
           </div>
         ) : (
