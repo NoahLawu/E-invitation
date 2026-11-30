@@ -20,13 +20,17 @@ export function RegistrySection({
   const href = /^https?:\/\//i.test(registry.url.trim()) ? registry.url.trim() : "";
   const buttonClass =
     "mt-8 inline-flex min-h-12 items-center rounded-full bg-accent px-8 text-sm tracking-wide text-white";
-  const content = (
-    <>
+  const titles = (
+    <div className="flex flex-col items-center">
       <p className="text-xs tracking-[0.3em] text-white uppercase">
         Wedding gift
       </p>
       <h2 className="font-display mt-3 text-3xl text-white">{registry.label}</h2>
-      <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-white">
+    </div>
+  );
+  const details = (
+    <div className="flex flex-col items-center">
+      <p className="max-w-xs text-center text-sm leading-relaxed text-white">
         {registry.note}
       </p>
       {href ? (
@@ -41,7 +45,7 @@ export function RegistrySection({
       ) : (
         <span className={buttonClass}>Open Wedding Registry</span>
       )}
-    </>
+    </div>
   );
 
   return (
@@ -63,12 +67,16 @@ export function RegistrySection({
               className="absolute inset-0 bg-background"
               style={{ opacity: tint }}
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-end px-4 pt-16 pb-24">
-              {content}
+            <div className="absolute inset-0 flex flex-col items-center px-4 pt-[42%] pb-8">
+              {titles}
+              <div className="mt-auto">{details}</div>
             </div>
           </div>
         ) : (
-          content
+          <div className="flex flex-col items-center">
+            {titles}
+            <div className="mt-2">{details}</div>
+          </div>
         )}
       </div>
     </InvitationSection>
