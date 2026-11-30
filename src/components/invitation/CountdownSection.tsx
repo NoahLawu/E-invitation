@@ -55,7 +55,7 @@ export function CountdownSection({
             href={calendarUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-8 inline-flex min-h-8 shrink-0 items-center rounded-full bg-accent px-3 text-xs tracking-wide text-white"
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-accent px-8 text-sm tracking-wide text-white"
           >
             Save the date
           </a>
