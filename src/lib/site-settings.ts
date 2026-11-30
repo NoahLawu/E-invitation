@@ -694,7 +694,7 @@ export function mergeSectionOrder(raw: unknown): InviteSectionId[] {
   const savedHasRegistry =
     Array.isArray(raw) && raw.some((item) => item === "registry");
   if (!savedHasRegistry) {
-    const without = order.filter((id) => id !== "registry");
+    const without = order.filter((id) => id !== "registry") as InviteSectionId[];
     const gifts = without.indexOf("gifts");
     if (gifts !== -1) {
       without.splice(gifts + 1, 0, "registry");
