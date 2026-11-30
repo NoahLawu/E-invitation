@@ -45,7 +45,7 @@ export function RegistrySection({
   );
 
   return (
-    <InvitationSection section="registry" mediaAlt="">
+    <InvitationSection section="registry" image="" video="" mediaAlt="">
       <div
         ref={copyRef}
         className={`flex w-full flex-col items-center ${fade.className}`}
