@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { InvitationSection } from "@/components/invitation/InvitationSection";
+import { useInviteVisuals } from "@/components/invitation/InviteVisualsContext";
 import { lineFade, useSectionShown } from "@/components/invitation/line-fade";
 import type { SiteSettings } from "@/lib/site-settings";
 
@@ -14,6 +15,8 @@ export function RegistrySection({
 }) {
   const copyRef = useRef<HTMLDivElement>(null);
   const fade = lineFade(useSectionShown(copyRef), 0);
+  const visuals = useInviteVisuals();
+  const photo = registry.image || visuals?.backdrops.registry.image || "";
   const href = /^https?:\/\//i.test(registry.url.trim()) ? registry.url.trim() : "";
   const buttonClass =
     "mt-8 inline-flex min-h-12 items-center rounded-full bg-accent px-8 text-sm tracking-wide text-white";
@@ -48,13 +51,13 @@ export function RegistrySection({
         className={`flex w-full flex-col items-center ${fade.className}`}
         style={fade.style}
       >
-        {registry.image ? (
-          <div className="relative max-w-full">
+        {photo ? (
+          <div className="relative h-[564px] w-[333px] max-h-[84dvh] max-w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={registry.image}
+              src={photo}
               alt=""
-              className="block h-auto max-h-[84dvh] w-auto max-w-full border-0"
+              className="absolute inset-0 h-full w-full object-cover"
             />
             <div
               className="absolute inset-0 bg-background"
