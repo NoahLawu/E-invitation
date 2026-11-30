@@ -63,7 +63,7 @@ export function RegistrySection({
               className="absolute inset-0 bg-background"
               style={{ opacity: tint }}
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-end px-4 pt-28 pb-8">
+            <div className="absolute inset-0 flex flex-col items-center justify-end px-4 pt-16 pb-24">
               {content}
             </div>
           </div>
