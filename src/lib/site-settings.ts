@@ -265,7 +265,7 @@ export const defaultSiteSettings: SiteSettings = {
   registry: {
     label: "Wedding Registry",
     note: "Having you celebrate this special moment with us is already a wonderful gift. For those who wish to give us something more, we sincerely appreciate your kindness and generosity.",
-    url: "",
+    url: "https://www.myregistry.com/wedding-registry/intan-shafira-and-noah-ethan-lawu-jakarta-timur-jakarta/5808135",
     image: "",
   },
   whatsappTemplates: [
@@ -496,7 +496,10 @@ export function mergeSiteSettings(raw: unknown): SiteSettings {
         typeof parsed.registry?.note === "string" && parsed.registry.note.trim()
           ? parsed.registry.note
           : defaultSiteSettings.registry.note,
-      url: typeof parsed.registry?.url === "string" ? parsed.registry.url.trim() : "",
+      url:
+        typeof parsed.registry?.url === "string" && parsed.registry.url.trim()
+          ? parsed.registry.url.trim()
+          : defaultSiteSettings.registry.url,
       image:
         typeof parsed.registry?.image === "string" ? parsed.registry.image : "",
     },
