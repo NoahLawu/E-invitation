@@ -50,6 +50,7 @@ const BUNDLED_BACKDROPS: Record<InviteSectionId, InviteBackdrop> = {
   rsvp: { image: invitationMedia.rsvp.background, video: "" },
   gallery: { image: "", video: "" },
   gifts: { image: invitationMedia.gift.background, video: "" },
+  registry: { image: invitationMedia.gift.background, video: "" },
   faq: { image: invitationMedia.faq.background, video: "" },
   comments: { image: invitationMedia.comments.background, video: "" },
   closing: {

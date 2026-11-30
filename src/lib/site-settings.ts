@@ -85,6 +85,7 @@ export const INVITE_SECTIONS = [
   { id: "rsvp", label: "RSVP" },
   { id: "gallery", label: "Gallery" },
   { id: "gifts", label: "Gifts" },
+  { id: "registry", label: "Wedding registry" },
   { id: "faq", label: "FAQ" },
   { id: "comments", label: "Guestbook" },
   { id: "closing", label: "Closing" },
@@ -149,6 +150,12 @@ export type SiteSettings = {
     label: string;
     note: string;
     colors: DressColor[];
+    image: string;
+  };
+  registry: {
+    label: string;
+    note: string;
+    url: string;
     image: string;
   };
   whatsappTemplates: WhatsAppTemplate[];
@@ -253,6 +260,12 @@ export const defaultSiteSettings: SiteSettings = {
     label: dressCode.label,
     note: dressCode.note,
     colors: dressCode.colors.map((color) => ({ ...color })),
+    image: "",
+  },
+  registry: {
+    label: "Wedding Registry",
+    note: "Having you celebrate this special moment with us is already a wonderful gift. For those who wish to give us something more, we sincerely appreciate your kindness and generosity.",
+    url: "",
     image: "",
   },
   whatsappTemplates: [
@@ -472,6 +485,21 @@ export function mergeSiteSettings(raw: unknown): SiteSettings {
           ? parsed.dressCode.image
           : "",
     },
+    registry: {
+      ...defaultSiteSettings.registry,
+      ...parsed.registry,
+      label:
+        typeof parsed.registry?.label === "string" && parsed.registry.label.trim()
+          ? parsed.registry.label
+          : defaultSiteSettings.registry.label,
+      note:
+        typeof parsed.registry?.note === "string" && parsed.registry.note.trim()
+          ? parsed.registry.note
+          : defaultSiteSettings.registry.note,
+      url: typeof parsed.registry?.url === "string" ? parsed.registry.url.trim() : "",
+      image:
+        typeof parsed.registry?.image === "string" ? parsed.registry.image : "",
+    },
     whatsappTemplates: shareMessageTemplates(parsed.whatsappTemplates),
     guestTypes,
     copy: mergeCopy(parsed.copy),
@@ -661,6 +689,16 @@ export function mergeSectionOrder(raw: unknown): InviteSectionId[] {
   for (const section of INVITE_SECTIONS) {
     if (!seen.has(section.id)) {
       order.push(section.id);
+    }
+  }
+  const savedHasRegistry =
+    Array.isArray(raw) && raw.some((item) => item === "registry");
+  if (!savedHasRegistry) {
+    const without = order.filter((id) => id !== "registry");
+    const gifts = without.indexOf("gifts");
+    if (gifts !== -1) {
+      without.splice(gifts + 1, 0, "registry");
+      return groomBeforeBrideWhenStock(without);
     }
   }
   return groomBeforeBrideWhenStock(order);

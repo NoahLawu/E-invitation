@@ -640,6 +640,16 @@ export async function saveInvitationSettings(formData: FormData) {
           answer: String(item.answer ?? "").trim(),
         })),
       };
+    } else if (section === "registry") {
+      next = {
+        ...next,
+        registry: {
+          ...next.registry,
+          label: String(formData.get("label") ?? "").trim(),
+          note: String(formData.get("note") ?? "").trim(),
+          url: String(formData.get("url") ?? "").trim(),
+        },
+      };
     } else if (section === "dress") {
       const payload = asRecordList(parseJsonPayload(formData.get("payload")));
       next = {
@@ -1057,6 +1067,11 @@ function applyVisualUrl(
       ...settings,
       dressCode: { ...settings.dressCode, image: url },
     };
+  } else if (slot === "registryImage") {
+    return {
+      ...settings,
+      registry: { ...settings.registry, image: url },
+    };
   } else if (slot === "bankLogo") {
     if (index < 0 || index >= settings.bankAccounts.length) {
       return settings;
@@ -1148,6 +1163,17 @@ function clearVisualUrl(
       next: {
         ...settings,
         dressCode: { ...settings.dressCode, image: "" },
+      },
+      removed,
+    };
+  } else if (slot === "registryImage") {
+    if (settings.registry.image) {
+      removed.push(settings.registry.image);
+    }
+    return {
+      next: {
+        ...settings,
+        registry: { ...settings.registry, image: "" },
       },
       removed,
     };

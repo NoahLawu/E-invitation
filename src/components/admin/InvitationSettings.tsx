@@ -60,7 +60,7 @@ const MODULES = [
   {
     href: "#banks",
     title: "Gifts",
-    live: ["Bank accounts"],
+    live: ["Bank accounts", "Wedding registry"],
   },
   {
     href: "#guide",
@@ -706,7 +706,59 @@ function BanksForm({ settings }: { settings: SiteSettings }) {
           <SaveButton />
         </div>
       </form>
+      <div className="mt-8">
+        <RegistryForm settings={settings} />
+      </div>
     </Group>
+  );
+}
+
+function RegistryForm({ settings }: { settings: SiteSettings }) {
+  return (
+    <form action={saveInvitationSettings} className="space-y-3">
+      <ItemHeading>Wedding registry</ItemHeading>
+      <p className="text-sm text-zinc-600">
+        This page comes after the wedding gift. Upload a background photo and
+        paste the registry link. The button opens that link.
+      </p>
+      <VisualSlot
+        label="Photo"
+        slot="registryImage"
+        accept={INVITE_IMAGE_ACCEPT}
+        currentUrl={settings.registry.image}
+        kind="image"
+        emptyHint="No photo yet. The page uses the section background until you upload one."
+      />
+      <input type="hidden" name="section" value="registry" />
+      <label className="block text-sm">
+        Heading
+        <input
+          name="label"
+          defaultValue={settings.registry.label}
+          className={fieldClass}
+        />
+      </label>
+      <label className="block text-sm">
+        Message
+        <textarea
+          name="note"
+          rows={4}
+          defaultValue={settings.registry.note}
+          className={fieldClass}
+        />
+      </label>
+      <label className="block text-sm">
+        Registry link
+        <input
+          name="url"
+          type="url"
+          placeholder="https://"
+          defaultValue={settings.registry.url}
+          className={fieldClass}
+        />
+      </label>
+      <SaveButton />
+    </form>
   );
 }
 

@@ -24,6 +24,7 @@ export const INVITE_VISUAL_SLOTS = [
   "backdropImage",
   "backgroundVideo",
   "dressCodeImage",
+  "registryImage",
   "bankLogo",
 ] as const;
 
@@ -133,6 +134,9 @@ export function inviteVisualObjectPath(
   if (slot === "dressCodeImage") {
     return `dress/image.${ext}`;
   }
+  if (slot === "registryImage") {
+    return `registry/image.${ext}`;
+  }
   if (slot === "bride") {
     return `people/bride.${ext}`;
   }
@@ -174,6 +178,11 @@ export function inviteVisualSiblingPaths(
   if (slot === "dressCodeImage") {
     return IMAGE_EXTS.map(
       (ext) => `dress/image.${ext === "jpeg" ? "jpg" : ext}`,
+    );
+  }
+  if (slot === "registryImage") {
+    return IMAGE_EXTS.map(
+      (ext) => `registry/image.${ext === "jpeg" ? "jpg" : ext}`,
     );
   }
   if (slot === "bankLogo") {

@@ -30,6 +30,7 @@ import {
   GroomDetailSection,
 } from "@/components/invitation/PersonDetailSection";
 import { QrSection } from "@/components/invitation/QrSection";
+import { RegistrySection } from "@/components/invitation/RegistrySection";
 import { RsvpSection } from "@/components/invitation/RsvpSection";
 import { RundownSection } from "@/components/invitation/RundownSection";
 import { StaySection } from "@/components/invitation/StaySection";
@@ -310,6 +311,13 @@ export function InvitationShell({
             accounts={settings.bankAccounts}
             title={settings.giftCopy.title}
             note={settings.giftCopy.note}
+          />
+        );
+      case "registry":
+        return (
+          <RegistrySection
+            registry={settings.registry}
+            tint={settings.backdropTint}
           />
         );
       case "faq":
