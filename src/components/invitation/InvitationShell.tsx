@@ -219,7 +219,16 @@ export function InvitationShell({
       case "parents":
         return <ParentsSection families={copy.families} />;
       case "countdown":
-        return <CountdownSection weddingAt={couple.weddingAt} />;
+        return (
+          <CountdownSection
+            weddingAt={couple.weddingAt}
+            brideName={couple.brideName}
+            groomName={couple.groomName}
+            brideFullName={couple.brideFullName}
+            groomFullName={couple.groomFullName}
+            events={settings.events}
+          />
+        );
       case "bride":
         return (
           <BrideDetailSection

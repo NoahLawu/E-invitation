@@ -3,12 +3,38 @@
 import { useEffect, useRef, useState } from "react";
 import { InvitationSection } from "@/components/invitation/InvitationSection";
 import { lineFade, useSectionShown } from "@/components/invitation/line-fade";
-import { countdownTarget } from "@/lib/site-settings";
+import {
+  countdownTarget,
+  googleCalendarUrl,
+  type InviteEventDetails,
+} from "@/lib/site-settings";
 
-export function CountdownSection({ weddingAt }: { weddingAt: string }) {
+export function CountdownSection({
+  weddingAt,
+  brideName,
+  groomName,
+  brideFullName,
+  groomFullName,
+  events,
+}: {
+  weddingAt: string;
+  brideName: string;
+  groomName: string;
+  brideFullName: string;
+  groomFullName: string;
+  events: InviteEventDetails[];
+}) {
   const remaining = useCountdown(weddingAt);
   const copyRef = useRef<HTMLDivElement>(null);
   const fade = lineFade(useSectionShown(copyRef), 0);
+  const calendarUrl = googleCalendarUrl({
+    brideName,
+    groomName,
+    brideFullName,
+    groomFullName,
+    weddingAt,
+    events,
+  });
 
   return (
     <InvitationSection section="countdown" mediaAlt="">
@@ -24,6 +50,16 @@ export function CountdownSection({ weddingAt }: { weddingAt: string }) {
           <TimeBox value={remaining?.mins ?? "--"} label="Mins" />
           <TimeBox value={remaining?.secs ?? "--"} label="Secs" />
         </div>
+        {calendarUrl ? (
+          <a
+            href={calendarUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-8 text-sm tracking-wide text-[#3f3a34]"
+          >
+            Save the date
+          </a>
+        ) : null}
       </div>
     </InvitationSection>
   );

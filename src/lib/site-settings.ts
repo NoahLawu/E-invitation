@@ -866,6 +866,161 @@ export function countdownTarget(weddingAt: string) {
   return toLocalDate(weddingAt)?.getTime() ?? Number.NaN;
 }
 
+export function googleCalendarUrl(input: {
+  brideName: string;
+  groomName: string;
+  brideFullName: string;
+  groomFullName: string;
+  weddingAt: string;
+  events: InviteEventDetails[];
+}) {
+  const bride = calendarPerson(input.brideName, input.brideFullName);
+  const groom = calendarPerson(input.groomName, input.groomFullName);
+  const title =
+    bride && groom ? `Wedding of ${bride} & ${groom}` : "Wedding celebration";
+  const weddingDate = dateInputValue(input.weddingAt);
+  const spans = input.events.flatMap((event) => {
+    const date = dateInputValue(event.date) || weddingDate;
+    const clocks = eventClocks(event.time);
+    if (!date || !clocks) {
+      return [];
+    }
+    return [{ date, ...clocks }];
+  });
+
+  let dates = "";
+  if (spans.length > 0) {
+    const start = spans.reduce((earliest, span) =>
+      calendarKey(span.date, span.start) < calendarKey(earliest.date, earliest.start)
+        ? span
+        : earliest,
+    );
+    const end = spans.reduce((latest, span) =>
+      calendarKey(span.date, span.end) > calendarKey(latest.date, latest.end)
+        ? span
+        : latest,
+    );
+    dates = `${calendarStamp(start.date, start.start)}/${calendarStamp(end.date, end.end)}`;
+  } else {
+    const date = weddingDate;
+    const start = parseClock(timeInputValue(input.weddingAt));
+    if (date && start) {
+      dates = `${calendarStamp(date, start)}/${calendarStamp(date, addHours(start, 5))}`;
+    } else if (date) {
+      dates = `${date.replaceAll("-", "")}/${addCalendarDays(date, 1)}`;
+    }
+  }
+  if (!dates) {
+    return "";
+  }
+
+  const details = [
+    bride && groom
+      ? `You are invited to the wedding of ${bride} and ${groom}.`
+      : "You are invited to our wedding celebration.",
+    "",
+    ...input.events.flatMap((event) => calendarEventLines(event, weddingDate)),
+  ]
+    .join("\n")
+    .trim();
+  const location = calendarLocation(input.events);
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: title,
+    dates,
+    details,
+    ctz: "Asia/Jakarta",
+  });
+  if (location) {
+    params.set("location", location);
+  }
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function calendarPerson(name: string, fullName: string) {
+  const full = fullName.trim();
+  if (full && !/placeholder/i.test(full)) {
+    return full;
+  }
+  return name.trim();
+}
+
+function calendarEventLines(event: InviteEventDetails, weddingDate: string) {
+  const date = dateInputValue(event.date) || weddingDate;
+  const when = date ? formatWeddingWhen(date, false, "en-GB") || "" : "";
+  return [
+    event.title.trim() || "Celebration",
+    when,
+    event.time.trim(),
+    event.place.trim(),
+    event.address.trim(),
+    "",
+  ].filter((line, index, lines) => line || lines[index - 1]);
+}
+
+function calendarLocation(events: InviteEventDetails[]) {
+  const places = events
+    .map((event) => [event.place.trim(), event.address.trim()].filter(Boolean).join(", "))
+    .filter(Boolean);
+  return [...new Set(places)].join(" / ");
+}
+
+type Clock = { h: number; m: number };
+
+function eventClocks(time: string) {
+  const parts = time
+    .trim()
+    .split(/\s+[–—-]\s+/)
+    .map((part) => parseClock(part))
+    .filter((clock): clock is Clock => Boolean(clock));
+  if (parts.length >= 2) {
+    return { start: parts[0], end: parts[1] };
+  }
+  if (parts.length === 1) {
+    return { start: parts[0], end: addHours(parts[0], 2) };
+  }
+  return null;
+}
+
+function parseClock(value: string): Clock | null {
+  const match = value.trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
+  if (!match) {
+    return null;
+  }
+  let h = Number(match[1]);
+  const m = Number(match[2]);
+  const meridiem = match[3]?.toLowerCase();
+  if (meridiem === "pm" && h < 12) {
+    h += 12;
+  }
+  if (meridiem === "am" && h === 12) {
+    h = 0;
+  }
+  if (h > 23 || m > 59) {
+    return null;
+  }
+  return { h, m };
+}
+
+function addHours(clock: Clock, hours: number): Clock {
+  const total = clock.h * 60 + clock.m + hours * 60;
+  return { h: Math.floor(total / 60) % 24, m: total % 60 };
+}
+
+function calendarKey(date: string, clock: Clock) {
+  return `${date}T${pad(clock.h)}${pad(clock.m)}`;
+}
+
+function calendarStamp(date: string, clock: Clock) {
+  return `${date.replaceAll("-", "")}T${pad(clock.h)}${pad(clock.m)}00`;
+}
+
+function addCalendarDays(date: string, days: number) {
+  const [year, month, day] = date.split("-").map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + days));
+  return `${next.getUTCFullYear()}${pad(next.getUTCMonth() + 1)}${pad(next.getUTCDate())}`;
+}
+
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
