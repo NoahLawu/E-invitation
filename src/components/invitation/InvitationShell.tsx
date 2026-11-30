@@ -38,6 +38,7 @@ import { WeddingPartySection } from "@/components/invitation/WeddingPartySection
 import type { GuestbookComment, InviteEvent, RsvpStatus } from "@/lib/types";
 import { inviteVisuals } from "@/lib/invite-visuals";
 import {
+  eventsForInvite,
   inviteThemeStyle,
   isSectionVisible,
   orderedInviteSections,
@@ -226,7 +227,7 @@ export function InvitationShell({
             groomName={couple.groomName}
             brideFullName={couple.brideFullName}
             groomFullName={couple.groomFullName}
-            events={settings.events}
+            events={eventsForInvite(settings.events, invitedTo)}
           />
         );
       case "bride":
