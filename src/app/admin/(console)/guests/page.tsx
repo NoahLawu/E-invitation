@@ -100,7 +100,12 @@ export default async function GuestsPage({ searchParams }: GuestsPageProps) {
         </p>
       ) : null}
 
-      <form className="mb-4 flex flex-wrap gap-2" action="/admin/guests">
+      <form
+        key={`${params.q ?? ""}|${guestType}|${rsvpStatus}|${invitedTo}|${attendance}`}
+        className="mb-4 flex flex-wrap gap-2"
+        action="/admin/guests"
+        method="get"
+      >
         <input
           name="q"
           defaultValue={params.q}

@@ -188,7 +188,8 @@ export function flashFromSearchParams(
     return { tone: "warning", message: "Check-in was undone." };
   }
 
-  if (params.get("rsvp")) {
+  // Only the guest-detail save uses rsvp=1. rsvp=yes|no|pending is the guests list filter.
+  if (params.get("rsvp") === "1") {
     return { tone: "success", message: "RSVP updated." };
   }
 

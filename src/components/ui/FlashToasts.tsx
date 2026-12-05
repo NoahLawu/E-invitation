@@ -29,6 +29,9 @@ export function FlashToasts() {
 
     const next = new URLSearchParams(searchParams.toString());
     for (const name of FLASH_PARAM_KEYS) {
+      if (name === "rsvp" && next.get(name) !== "1") {
+        continue;
+      }
       next.delete(name);
     }
     const suffix = next.toString();
