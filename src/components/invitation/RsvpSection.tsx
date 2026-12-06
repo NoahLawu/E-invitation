@@ -36,9 +36,11 @@ export function RsvpSection({
   const [attending, setAttending] = useState<"yes" | "no">(
     rsvpStatus === "no" ? "no" : "yes",
   );
-  const [guests, setGuests] = useState(
-    String(rsvpCount && rsvpCount > 0 ? rsvpCount : 1),
-  );
+  const maxGuests = Math.max(1, invitedCount);
+  const [guests, setGuests] = useState(() => {
+    const saved = rsvpCount && rsvpCount > 0 ? rsvpCount : 1;
+    return String(Math.min(maxGuests, Math.max(1, saved)));
+  });
   const [saved, setSaved] = useState(rsvpStatus !== "pending");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -47,18 +49,18 @@ export function RsvpSection({
   const copyRef = useRef<HTMLDivElement>(null);
   const shown = useSectionShown(copyRef);
 
+  function setGuestCount(count: number) {
+    const next = Math.min(maxGuests, Math.max(1, count));
+    setGuests(String(next));
+  }
+
   function onGuestsChange(value: string) {
-    if (value === "") {
-      setGuests("");
-      return;
-    }
     const digits = value.replace(/\D/g, "");
     if (!digits) {
       setGuests("");
       return;
     }
-    const count = Number(digits);
-    setGuests(count > 99 ? "99" : String(count));
+    setGuestCount(Number(digits));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -166,17 +168,46 @@ export function RsvpSection({
             </div>
           </div>
           {attending === "yes" ? (
-            <label className="flex items-center justify-between rounded-xl border border-line bg-card/90 px-3 py-2 text-sm">
-              Guests
-              <input
-                name="guests"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                value={guests}
-                onChange={(event) => onGuestsChange(event.target.value)}
-                className="w-16 bg-transparent text-right text-base outline-none"
-              />
-            </label>
+            <div className="flex items-center justify-between rounded-xl border border-line bg-card/90 px-3 py-2 text-sm">
+              <label htmlFor="rsvp-guests">Guests</label>
+              <div className="flex items-center gap-1">
+                <input
+                  id="rsvp-guests"
+                  name="guests"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  value={guests}
+                  onChange={(event) => onGuestsChange(event.target.value)}
+                  aria-valuemin={1}
+                  aria-valuemax={maxGuests}
+                  className="w-10 bg-transparent text-right text-base text-foreground outline-none"
+                />
+                <div className="flex flex-col">
+                  <button
+                    type="button"
+                    aria-label="Add guest"
+                    disabled={Number(guests) >= maxGuests}
+                    onClick={() => setGuestCount(Number(guests) + 1)}
+                    className="flex h-6 w-7 items-center justify-center text-foreground disabled:opacity-30"
+                  >
+                    <svg viewBox="0 0 12 8" className="h-2 w-3" aria-hidden="true">
+                      <path d="M1 6.5 6 1.5 11 6.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Subtract guest"
+                    disabled={!guests || Number(guests) <= 1}
+                    onClick={() => setGuestCount(Number(guests) - 1)}
+                    className="flex h-6 w-7 items-center justify-center text-foreground disabled:opacity-30"
+                  >
+                    <svg viewBox="0 0 12 8" className="h-2 w-3" aria-hidden="true">
+                      <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
           ) : (
             <input type="hidden" name="guests" value={0} />
           )}
