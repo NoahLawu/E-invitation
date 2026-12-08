@@ -24,7 +24,7 @@ export function CountdownSection({
   groomFullName: string;
   events: InviteEventDetails[];
 }) {
-  const remaining = useCountdown(weddingAt);
+  const remaining = useCountdown(weddingAt, events);
   const copyRef = useRef<HTMLDivElement>(null);
   const fade = lineFade(useSectionShown(copyRef), 0);
   const calendarUrl = googleCalendarUrl({
@@ -65,18 +65,15 @@ export function CountdownSection({
   );
 }
 
-function useCountdown(weddingAt: string) {
+function useCountdown(weddingAt: string, events: InviteEventDetails[]) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    if (!weddingAt) {
-      return;
-    }
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
-  }, [weddingAt]);
+  }, []);
 
-  const target = countdownTarget(weddingAt);
+  const target = countdownTarget(weddingAt, events);
   if (Number.isNaN(target)) {
     return null;
   }

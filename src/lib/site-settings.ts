@@ -903,7 +903,29 @@ export function formatEventWhen(date: string, time: string) {
   return formatWeddingWhen(combineDateTime(date, time));
 }
 
-export function countdownTarget(weddingAt: string) {
+export function countdownTarget(
+  weddingAt: string,
+  events: InviteEventDetails[] = [],
+) {
+  const weddingDate = dateInputValue(weddingAt);
+  let earliest = Number.POSITIVE_INFINITY;
+  for (const event of events) {
+    const date = dateInputValue(event.date) || weddingDate;
+    const clocks = eventClocks(event.time);
+    if (!date || !clocks) {
+      continue;
+    }
+    const parsed = new Date(
+      `${date}T${pad(clocks.start.h)}:${pad(clocks.start.m)}:00`,
+    );
+    const time = parsed.getTime();
+    if (!Number.isNaN(time) && time < earliest) {
+      earliest = time;
+    }
+  }
+  if (Number.isFinite(earliest)) {
+    return earliest;
+  }
   return toLocalDate(weddingAt)?.getTime() ?? Number.NaN;
 }
 
